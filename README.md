@@ -192,6 +192,4 @@ The full plan, the research behind it, and the changelog are in
 
 ## License
 
-To be determined by the repository owner prior to publishing. A permissive
-license (MIT or Apache 2.0) is recommended for a public research and
-learning-oriented codebase.
+MIT. See [LICENSE](LICENSE).
