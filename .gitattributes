@@ -1,0 +1,21 @@
+# Normalize line endings: keep LF in the repository for text files.
+* text=auto eol=lf
+
+# Explicit source and doc types.
+*.cpp   text eol=lf
+*.hpp   text eol=lf
+*.h     text eol=lf
+*.md    text eol=lf
+*.txt   text eol=lf
+*.cmake text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.json  text eol=lf
+CMakeLists.txt text eol=lf
+
+# Benchmark instance files are treated as text.
+*.roster text eol=lf
+
+# Binary types (do not touch).
+*.png binary
+*.pdf binary
