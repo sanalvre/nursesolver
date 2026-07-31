@@ -40,4 +40,9 @@ struct Evaluation {
 // constraint semantics used by the validator, the tests, and every solver.
 Evaluation evaluate(const Roster& roster);
 
+// Hard-constraint breaches for a single employee's schedule. All per-employee
+// constraints are independent of other employees, so a search can recompute one
+// employee after a change instead of rescoring the whole roster.
+HardViolations evaluateEmployee(const Roster& roster, int employee);
+
 }  // namespace nursesolver
