@@ -1,5 +1,4 @@
 #include "doctest.h"
-
 #include "nursesolver/parser.hpp"
 
 using namespace nursesolver;

@@ -1,5 +1,4 @@
 #include "doctest.h"
-
 #include "nursesolver/evaluator.hpp"
 #include "nursesolver/parser.hpp"
 
@@ -28,10 +27,10 @@ TEST_CASE("published best-known solutions score their reported objective") {
         const std::size_t firstDot = name.find('.');
         const std::size_t secondDot = name.find('.', firstDot + 1);
         const std::string instanceName = name.substr(0, firstDot);
-        const long long expected =
-            std::stoll(name.substr(firstDot + 1, secondDot - firstDot - 1));
+        const long long expected = std::stoll(name.substr(firstDot + 1, secondDot - firstDot - 1));
 
-        const Instance in = loadInstanceFile((dir / "instances" / (instanceName + ".txt")).string());
+        const Instance in =
+            loadInstanceFile((dir / "instances" / (instanceName + ".txt")).string());
         const Roster roster = loadRosterFile(entry.path().string(), in);
         const Evaluation ev = evaluate(roster);
 

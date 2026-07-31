@@ -1,5 +1,4 @@
 #include "doctest.h"
-
 #include "nursesolver/evaluator.hpp"
 #include "nursesolver/local_search.hpp"
 #include "nursesolver/parser.hpp"

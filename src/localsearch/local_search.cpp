@@ -12,14 +12,10 @@
 namespace nursesolver {
 
 SearchState::SearchState(const Instance& instance, long long hardWeight)
-    : inst_(&instance),
-      hardWeight_(hardWeight),
-      roster_(instance),
+    : inst_(&instance), hardWeight_(hardWeight), roster_(instance),
       coverCount_(static_cast<std::size_t>(instance.horizonDays) * instance.numShifts(), 0),
-      empHard_(instance.numEmployees(), 0),
-      empSoft_(instance.numEmployees(), 0),
-      onByEmployee_(instance.numEmployees()),
-      offByEmployee_(instance.numEmployees()) {
+      empHard_(instance.numEmployees(), 0), empSoft_(instance.numEmployees(), 0),
+      onByEmployee_(instance.numEmployees()), offByEmployee_(instance.numEmployees()) {
     for (const Request& r : instance.shiftOn) {
         onByEmployee_[r.employee].push_back(r);
     }
@@ -108,7 +104,9 @@ constexpr long long kHardWeight = 100000;
 bool improveEmployee(SearchState& state, const Instance& inst, int e, int windowStart,
                      int windowLength);
 
-bool isWeekendDay(int day) { return day % 7 == 5 || day % 7 == 6; }
+bool isWeekendDay(int day) {
+    return day % 7 == 5 || day % 7 == 6;
+}
 
 // Greedy construction: for each day and shift, assign free employees until the
 // coverage requirement is met. Selection avoids forced days off, prefers
@@ -321,8 +319,7 @@ void anneal(SearchState& state, const Instance& instance, std::mt19937& rng,
 
         const long long before = state.penalty();
         const auto accept = [&](long long delta) {
-            return delta <= 0 ||
-                   unit(rng) < std::exp(-static_cast<double>(delta) / temperature);
+            return delta <= 0 || unit(rng) < std::exp(-static_cast<double>(delta) / temperature);
         };
         const double roll = unit(rng);
 
@@ -366,7 +363,8 @@ void anneal(SearchState& state, const Instance& instance, std::mt19937& rng,
             const int w = weekDist(rng);
             const int saturday = 7 * w + 5;
             const int sunday = 7 * w + 6;
-            const int oSat = saturday < instance.horizonDays ? state.apply(e, saturday, kOff) : kOff;
+            const int oSat =
+                saturday < instance.horizonDays ? state.apply(e, saturday, kOff) : kOff;
             const int oSun = sunday < instance.horizonDays ? state.apply(e, sunday, kOff) : kOff;
             if (!accept(state.penalty() - before)) {
                 if (saturday < instance.horizonDays) {
@@ -415,9 +413,8 @@ SolveResult LocalSearchSolver::solve(const Instance& instance, const SolveParams
         const auto sliceStart = Clock::now();
         const double remaining = std::chrono::duration<double>(deadline - sliceStart).count();
         const double slice = std::max(0.25, std::min(remaining, params.timeLimitSeconds / 5.0));
-        const auto sliceDeadline =
-            sliceStart + std::chrono::duration_cast<Clock::duration>(
-                             std::chrono::duration<double>(slice * 0.7));
+        const auto sliceDeadline = sliceStart + std::chrono::duration_cast<Clock::duration>(
+                                                    std::chrono::duration<double>(slice * 0.7));
         const double cycleSeconds = std::max(0.2, slice / 4.0);
 
         anneal(state, instance, rng, sliceDeadline, cycleSeconds, sliceStart, best, bestHard,

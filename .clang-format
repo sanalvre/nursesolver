@@ -6,8 +6,9 @@ TabWidth: 4
 UseTab: Never
 PointerAlignment: Left
 AlignAfterOpenBracket: Align
-AllowShortFunctionsOnASingleLine: Empty
+AllowShortFunctionsOnASingleLine: Inline
 AllowShortIfStatementsOnASingleLine: Never
+SpacesBeforeTrailingComments: 2
 BreakBeforeBraces: Attach
 IncludeBlocks: Regroup
 SortIncludes: CaseSensitive

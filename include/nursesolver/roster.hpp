@@ -14,13 +14,12 @@ constexpr int kOff = -1;
 // index or kOff. Because the grid stores at most one value per employee-day,
 // the one-shift-per-day hard constraint is enforced by construction.
 class Roster {
-public:
+  public:
     Roster() = default;
 
     explicit Roster(const Instance& instance)
         : inst_(&instance),
-          assign_(instance.numEmployees(),
-                  std::vector<int>(instance.horizonDays, kOff)) {}
+          assign_(instance.numEmployees(), std::vector<int>(instance.horizonDays, kOff)) {}
 
     const Instance& instance() const { return *inst_; }
 
@@ -29,7 +28,7 @@ public:
 
     bool works(int employee, int day) const { return assign_[employee][day] != kOff; }
 
-private:
+  private:
     const Instance* inst_ = nullptr;
     std::vector<std::vector<int>> assign_;
 };

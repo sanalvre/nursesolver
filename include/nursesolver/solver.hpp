@@ -25,7 +25,7 @@ struct SolveResult {
 // Common interface for every solver backend. Backends read a parsed instance
 // and return a roster scored by the shared evaluator.
 class Solver {
-public:
+  public:
     virtual ~Solver() = default;
     virtual SolveResult solve(const Instance& instance, const SolveParams& params) = 0;
     virtual std::string name() const = 0;

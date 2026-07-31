@@ -13,6 +13,8 @@ namespace nursesolver {
 std::string report(const Roster& roster);
 
 // Convenience wrapper that scores a roster and reports whether it is feasible.
-inline bool isFeasible(const Roster& roster) { return evaluate(roster).feasible(); }
+inline bool isFeasible(const Roster& roster) {
+    return evaluate(roster).feasible();
+}
 
 }  // namespace nursesolver

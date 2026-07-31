@@ -10,7 +10,7 @@ namespace nursesolver {
 
 // Thrown when input does not conform to the expected format.
 class ParseError : public std::runtime_error {
-public:
+  public:
     explicit ParseError(const std::string& message) : std::runtime_error(message) {}
 };
 

@@ -13,7 +13,7 @@ namespace nursesolver {
 // rescoring the whole roster. The totals it reports must always match a full
 // evaluation of the same roster; a test asserts this over random changes.
 class SearchState {
-public:
+  public:
     SearchState(const Instance& instance, long long hardWeight);
 
     // Set employee e's shift on day d (a shift index or kOff) and update all
@@ -28,7 +28,7 @@ public:
     long long softCost() const { return employeeSoftTotal_ + coverTotal_; }
     long long penalty() const { return hardWeight_ * hardTotal_ + softCost(); }
 
-private:
+  private:
     long long cellCost(int day, int shift, int count) const;
     long long employeeRequestCost(int e) const;
 
@@ -36,9 +36,9 @@ private:
     long long hardWeight_;
     Roster roster_;
 
-    std::vector<int> coverCount_;       // [day * numShifts + shift]
-    std::vector<long long> empHard_;    // per-employee hard magnitude
-    std::vector<long long> empSoft_;    // per-employee request cost
+    std::vector<int> coverCount_;     // [day * numShifts + shift]
+    std::vector<long long> empHard_;  // per-employee hard magnitude
+    std::vector<long long> empSoft_;  // per-employee request cost
     std::vector<std::vector<Request>> onByEmployee_;
     std::vector<std::vector<Request>> offByEmployee_;
 
@@ -50,7 +50,7 @@ private:
 // Simulated-annealing local search over reassignment and swap moves. This is
 // the default backend and depends only on the standard library.
 class LocalSearchSolver : public Solver {
-public:
+  public:
     SolveResult solve(const Instance& instance, const SolveParams& params) override;
     std::string name() const override { return "local-search"; }
 };
