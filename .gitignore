@@ -32,3 +32,6 @@ compile_commands.json
 # Solver artifacts / logs
 *.log
 /results-local/
+
+# Local working copy of downloaded benchmark data (not committed)
+/.tmpdata/
